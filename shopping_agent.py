@@ -48,8 +48,8 @@ def find_customer(name: str) -> list[tuple[int, str, str]]:
 
 ensure_schema()
 
-llm = ChatOpenAI(model="gpt-5-mini", temperature=0)
-vision_llm = ChatOpenAI(model="gpt-5-mini", temperature=0)
+llm = ChatOpenAI(model="gpt-5.2", temperature=0)
+vision_llm = ChatOpenAI(model="gpt-5.2", temperature=0)
 
 
 # ---------------------------------------------------------------------------

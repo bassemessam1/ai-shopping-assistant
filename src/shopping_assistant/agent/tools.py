@@ -15,8 +15,8 @@ from shopping_assistant.reviews.service import get_product_rating
 load_dotenv()
 
 
-llm = ChatOpenAI(model="gpt-5-mini", temperature=0)
-vision_llm = ChatOpenAI(model="gpt-5-mini", temperature=0)
+llm = ChatOpenAI(model="gpt-5.2", temperature=0)
+vision_llm = ChatOpenAI(model="gpt-5.2", temperature=0)
 
 
 @tool
