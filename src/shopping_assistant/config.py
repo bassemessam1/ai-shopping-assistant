@@ -9,7 +9,7 @@ load_dotenv()  # LangSmith and OpenAI SDKs read real environment variables
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     environment: str = "local"
-    openai_api_key: SecretStr
+    openai_api_key: SecretStr | None = None
     database_url: str | None = None          # local: full URL
     db_host: str | None = None               # cloud: parts
     db_port: int = 5432
