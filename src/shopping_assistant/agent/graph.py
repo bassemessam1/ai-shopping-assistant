@@ -10,11 +10,9 @@ from shopping_assistant.agent.tools import (
     search_products,
 )
 
-agent = create_agent(
-    tools=[search_products, get_rating, checkout, describe_product_image, get_orders_history],
-    model=llm,
-    context_schema=CustomerContext,
-    system_prompt=(
+TOOLS = [search_products, get_rating, checkout, describe_product_image, get_orders_history]
+
+SYSTEM_PROMPT = (
         "You are a helpful shopping assistant. Follow these rules strictly.\n\n"
         "IMAGE SEARCH — when the user provides an image path:\n"
         "1. Call describe_product_image with the path to identify the product.\n"
@@ -43,5 +41,14 @@ agent = create_agent(
         "ORDER HISTORY — when the user asks to see their order history (e.g. 'show my orders', 'what did I buy?'):\n"
         "1. Call get_orders_history (the logged-in customer is identified automatically).\n"
         "2. Present the order history in a clear, organized format.\n"
-    ),
-)
+    )
+
+def build_agent(model):
+    return create_agent(
+        tools=TOOLS,
+        model=model,
+        context_schema=CustomerContext,
+        system_prompt=SYSTEM_PROMPT
+    )
+
+agent = build_agent(llm)
