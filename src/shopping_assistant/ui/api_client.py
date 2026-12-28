@@ -1,7 +1,9 @@
 import google.auth.transport.requests
-from google.oauth2 import id_token
-from shopping_assistant.config import get_settings
 import httpx
+from google.oauth2 import id_token
+
+from shopping_assistant.config import get_settings
+
 
 def _auth_headers() -> dict[str, str]:
     aud = get_settings().api_audience

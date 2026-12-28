@@ -1,6 +1,8 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
+
 from shopping_assistant.db.customers import find_customer
+
 # This route is temporary and unauthenticated. Phase 2 will remove it.
 
 router = APIRouter(prefix="/customers", tags=["customers"])

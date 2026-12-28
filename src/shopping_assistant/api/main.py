@@ -1,10 +1,12 @@
 from fastapi import FastAPI, HTTPException
 from sqlalchemy import text
+
 from shopping_assistant.db.session import get_engine
 
 app = FastAPI(title="Shopping Assistant API")
 # app.include_router(...) for chat, reviews, customers
 from shopping_assistant.api.routes import chat, customers, reviews
+
 app.include_router(reviews.router)
 app.include_router(customers.router)
 app.include_router(chat.router)

@@ -1,7 +1,12 @@
-import base64, binascii, os, tempfile
+import base64
+import binascii
+import os
+import tempfile
 from typing import Literal
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
+
 from shopping_assistant.agent.context import CustomerContext
 from shopping_assistant.agent.graph import agent
 

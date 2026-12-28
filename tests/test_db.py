@@ -1,13 +1,14 @@
-from sqlalchemy import text
-from shopping_assistant.db.session import get_engine
-from shopping_assistant.db.customers import find_customer
-from shopping_assistant.db.orders import create_order, list_orders
-from shopping_assistant.db.products import search_products
-from shopping_assistant.reviews.service import get_product_rating, get_ratings_for_products
 from types import SimpleNamespace
+
+from sqlalchemy import text
 
 from shopping_assistant.agent.context import CustomerContext
 from shopping_assistant.agent.tools import checkout
+from shopping_assistant.db.customers import find_customer
+from shopping_assistant.db.orders import create_order, list_orders
+from shopping_assistant.db.products import search_products
+from shopping_assistant.db.session import get_engine
+from shopping_assistant.reviews.service import get_product_rating, get_ratings_for_products
 
 
 def execute(sql: str, **params):

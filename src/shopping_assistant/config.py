@@ -1,5 +1,6 @@
 from functools import lru_cache
 from urllib.parse import quote_plus
+
 from dotenv import load_dotenv
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict

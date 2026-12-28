@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException, Query
+
 from shopping_assistant.reviews.service import get_product_rating, get_ratings_for_products
 
 router = APIRouter(prefix="/reviews", tags=["reviews"])
