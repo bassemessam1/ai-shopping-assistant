@@ -20,7 +20,7 @@ def tool_call(name: str, args: dict, call_id: str = "call_1") -> AIMessage:
 
 
 def run(script: list[AIMessage], customer_id: int, text: str = "hi") -> list:
-    agent = build_agent(ScriptedModel(messages=iter(script)))   # fresh iterator per test
+    agent = build_agent(ScriptedModel(messages=iter(script)))  # fresh iterator per test
     result = agent.invoke(
         {"messages": [{"role": "user", "content": text}]},
         context=CustomerContext(customer_id=customer_id, customer_name="Test"),
@@ -33,11 +33,13 @@ def tool_outputs(messages) -> list[str]:
 
 
 def test_checkout_orders_for_the_logged_in_customer():
-    messages = run([tool_call("checkout", {"product_id": 1}), AIMessage(content="Done")], customer_id=2)
+    messages = run(
+        [tool_call("checkout", {"product_id": 1}), AIMessage(content="Done")], customer_id=2
+    )
     assert messages[-1].content == "Done"
     assert "Order #" in tool_outputs(messages)[0]
-    assert len(list_orders(2)) == 1      # the context customer got the order
-    assert list_orders(1) == []          # nobody else did
+    assert len(list_orders(2)) == 1  # the context customer got the order
+    assert list_orders(1) == []  # nobody else did
 
 
 def test_order_history_uses_context_customer():
@@ -50,7 +52,10 @@ def test_order_history_uses_context_customer():
 
 def test_search_tool_result_reaches_the_model():
     messages = run(
-        [tool_call("search_products", {"query": "honey", "is_organic": True}), AIMessage(content="ok")],
+        [
+            tool_call("search_products", {"query": "honey", "is_organic": True}),
+            AIMessage(content="ok"),
+        ],
         customer_id=1,
     )
     products = json.loads(tool_outputs(messages)[0])

@@ -6,7 +6,9 @@ import streamlit as st
 
 from shopping_assistant.ui.api_client import AmbiguousCustomer, lookup_customer, post_chat
 
-IMAGE_PROMPT = "I uploaded a product image. Please analyze it and find similar products in the store."
+IMAGE_PROMPT = (
+    "I uploaded a product image. Please analyze it and find similar products in the store."
+)
 API_ERROR = "The assistant is unavailable right now. Please try again in a moment."
 
 # ---------------------------------------------------------------------------
@@ -80,9 +82,7 @@ with st.sidebar:
     st.header("Shop by Image")
     st.caption("Upload a photo of a product and I'll find similar items in our store.")
 
-    uploaded_file = st.file_uploader(
-        "Upload product image", type=["jpg", "jpeg", "png", "webp"]
-    )
+    uploaded_file = st.file_uploader("Upload product image", type=["jpg", "jpeg", "png", "webp"])
 
     if uploaded_file:
         st.image(uploaded_file, use_container_width=True)

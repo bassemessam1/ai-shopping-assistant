@@ -8,8 +8,7 @@ def find_customer(name: str) -> list[tuple[int, str, str]]:
     with get_engine().begin() as conn:
         rows = conn.execute(
             text(
-                "SELECT id, name, email FROM customers "
-                "WHERE LOWER(TRIM(name)) = LOWER(TRIM(:name))"
+                "SELECT id, name, email FROM customers WHERE LOWER(TRIM(name)) = LOWER(TRIM(:name))"
             ),
             {"name": name},
         ).all()

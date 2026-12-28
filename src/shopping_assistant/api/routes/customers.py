@@ -7,12 +7,15 @@ from shopping_assistant.db.customers import find_customer
 
 router = APIRouter(prefix="/customers", tags=["customers"])
 
+
 class LookupRequest(BaseModel):
     name: str
+
 
 class LookupResponse(BaseModel):
     customer_id: int
     customer_name: str
+
 
 @router.post("/lookup", response_model=LookupResponse)
 def lookup(body: LookupRequest):

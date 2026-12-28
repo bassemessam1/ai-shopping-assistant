@@ -11,24 +11,28 @@ from shopping_assistant.agent.context import CustomerContext
 from shopping_assistant.agent.graph import agent
 
 router = APIRouter(tags=["chat"])
-MAX_IMAGE_B64 = 10_000_000   # ~7 MB of image
+MAX_IMAGE_B64 = 10_000_000  # ~7 MB of image
+
 
 class ChatMessage(BaseModel):
     role: Literal["user", "assistant"]
     content: str
 
+
 class ChatRequest(BaseModel):
     messages: list[ChatMessage]
-    customer_id: int            # TEMPORARY: comes from the JWT in Phase 2
-    customer_name: str          # TEMPORARY
+    customer_id: int  # TEMPORARY: comes from the JWT in Phase 2
+    customer_name: str  # TEMPORARY
     image_b64: str | None = None
     image_ext: Literal["jpg", "jpeg", "png", "webp"] | None = None
+
 
 class ChatResponse(BaseModel):
     reply: str
 
+
 @router.post("/chat", response_model=ChatResponse)
-def chat(req: ChatRequest):          # plain def: FastAPI runs it in a thread pool
+def chat(req: ChatRequest):  # plain def: FastAPI runs it in a thread pool
     if not req.messages or req.messages[-1].role != "user":
         raise HTTPException(422, "last message must come from the user")
     messages = [m.model_dump() for m in req.messages]
@@ -42,7 +46,7 @@ def chat(req: ChatRequest):          # plain def: FastAPI runs it in a thread po
             try:
                 data = base64.b64decode(req.image_b64, validate=True)
             except (binascii.Error, ValueError):
-                raise HTTPException(422, "image_b64 is not valid base64")
+                raise HTTPException(422, "image_b64 is not valid base64") from None
             with tempfile.NamedTemporaryFile(delete=False, suffix=f".{req.image_ext}") as tmp:
                 tmp.write(data)
                 image_path = tmp.name

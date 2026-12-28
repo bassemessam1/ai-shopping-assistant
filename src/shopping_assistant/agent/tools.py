@@ -20,7 +20,9 @@ vision_llm = ChatOpenAI(model="gpt-5.2", temperature=0)
 
 
 @tool
-def search_products(query: str, max_price: float | None = None, is_organic: bool | None = None) -> str:
+def search_products(
+    query: str, max_price: float | None = None, is_organic: bool | None = None
+) -> str:
     """
     Search the product database by keyword (matched against name, description, and category).
     Optionally filter by maximum price and/or organic status.
@@ -71,23 +73,25 @@ def describe_product_image(image_path: str) -> str:
     ext = os.path.splitext(image_path)[1].lower().lstrip(".")
     mime = "image/jpeg" if ext in ("jpg", "jpeg") else f"image/{ext}"
 
-    message = HumanMessage(content=[
-        {
-            "type": "image_url",
-            "image_url": {"url": f"data:{mime};base64,{image_data}"},
-        },
-        {
-            "type": "text",
-            "text": (
-                "Look at this product image and extract its key attributes. "
-                "Return ONLY a JSON object with these fields:\n"
-                "- product_type: what kind of product it is (e.g. honey, olive oil, almonds)\n"
-                "- search_query: a short keyword to search for it (e.g. 'honey', 'olive oil')\n"
-                "- is_organic: true if the label says organic, false if not, null if unclear\n"
-                "- description: one sentence describing the product"
-            ),
-        },
-    ])
+    message = HumanMessage(
+        content=[
+            {
+                "type": "image_url",
+                "image_url": {"url": f"data:{mime};base64,{image_data}"},
+            },
+            {
+                "type": "text",
+                "text": (
+                    "Look at this product image and extract its key attributes. "
+                    "Return ONLY a JSON object with these fields:\n"
+                    "- product_type: what kind of product it is (e.g. honey, olive oil, almonds)\n"
+                    "- search_query: a short keyword to search for it (e.g. 'honey', 'olive oil')\n"
+                    "- is_organic: true if the label says organic, false if not, null if unclear\n"
+                    "- description: one sentence describing the product"
+                ),
+            },
+        ]
+    )
 
     response = vision_llm.invoke([message])
     return response.content

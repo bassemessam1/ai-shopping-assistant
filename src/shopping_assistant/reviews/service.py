@@ -35,8 +35,9 @@ def get_ratings_for_products(product_ids: list[int]) -> list[dict]:
             {"ids": product_ids},
         ).all()
 
-    ratings_map = {r.product_id: {"average_rating": round(float(r.avg), 2), "review_count": r.n}
-                   for r in rows}
+    ratings_map = {
+        r.product_id: {"average_rating": round(float(r.avg), 2), "review_count": r.n} for r in rows
+    }
     return [
         {
             "product_id": pid,
@@ -51,9 +52,13 @@ if __name__ == "__main__":
     # Single product
     result = get_product_rating(1)
     print("Single product rating:")
-    print(f"  Product {result['product_id']}: {result['average_rating']} stars ({result['review_count']} reviews)")
+    print(
+        f"  Product {result['product_id']}: {result['average_rating']} stars ({result['review_count']} reviews)"
+    )
 
     # Multiple products
     print("\nBatch ratings:")
     for r in get_ratings_for_products([1, 3, 5, 7]):
-        print(f"  Product {r['product_id']}: {r['average_rating']} stars ({r['review_count']} reviews)")
+        print(
+            f"  Product {r['product_id']}: {r['average_rating']} stars ({r['review_count']} reviews)"
+        )

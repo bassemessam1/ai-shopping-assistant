@@ -15,11 +15,14 @@ def execute(sql: str, **params):
     with get_engine().begin() as conn:
         conn.execute(text(sql), params)
 
+
 def scalar(sql: str, **params):
     with get_engine().begin() as conn:
         return conn.execute(text(sql), params).scalar_one()
 
+
 # ---------- products ----------
+
 
 def test_search_by_keyword():
     results = search_products("honey")
@@ -30,7 +33,7 @@ def test_search_by_keyword():
 
 
 def test_search_max_price():
-    everything = search_products("")        # empty query = no keyword filter
+    everything = search_products("")  # empty query = no keyword filter
     cheap = search_products("", max_price=10)
     assert 0 < len(cheap) < len(everything)
     assert all(p["price"] <= 10 for p in cheap)
@@ -46,6 +49,7 @@ def test_search_organic_flag():
 
 # ---------- orders ----------
 
+
 def test_create_order_inserts_row():
     order = create_order(customer_id=1, product_id=1)
     assert order["order_id"] > 0
@@ -60,7 +64,9 @@ def test_create_order_unknown_product_returns_none():
 
 def test_checkout_tool_returns_error_text_for_unknown_product():
     fake_runtime = SimpleNamespace(context=CustomerContext(customer_id=1, customer_name="John Doe"))
-    message = checkout.func(product_id=999999, runtime=fake_runtime)   # .func = the original function
+    message = checkout.func(
+        product_id=999999, runtime=fake_runtime
+    )  # .func = the original function
     assert message.startswith("Error:")
 
 
@@ -72,6 +78,7 @@ def test_order_history_only_contains_own_orders():
 
 
 # ---------- reviews ----------
+
 
 def _new_product_id() -> int:
     # No explicit id: this also proves the sequence was advanced by the seed (the A7 setval).
@@ -92,7 +99,8 @@ def test_rating_average_and_count():
         execute(
             "INSERT INTO reviews (product_id, rating, reviewer_name, review_text) "
             "VALUES (:p, :r, 'Tester', 'ok')",
-            p=pid, r=rating,
+            p=pid,
+            r=rating,
         )
     result = get_product_rating(pid)
     assert result["average_rating"] == 4.5
@@ -108,6 +116,7 @@ def test_ratings_for_several_products_keeps_order():
 
 
 # ---------- customers ----------
+
 
 def test_find_customer_ignores_case_and_spaces():
     matches = find_customer("  jOhN dOe ")

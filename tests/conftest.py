@@ -8,7 +8,9 @@ from sqlalchemy.engine import make_url
 os.environ["DATABASE_URL"] = os.environ.get(
     "TEST_DATABASE_URL", "postgresql+psycopg://shop:shop@localhost:5432/shop_test"
 )
-os.environ["OPENAI_API_KEY"] = "sk-test-not-real"   # assignment, not setdefault: a real key must never leak in
+os.environ["OPENAI_API_KEY"] = (
+    "sk-test-not-real"  # assignment, not setdefault: a real key must never leak in
+)
 os.environ["LANGSMITH_TRACING"] = "false"
 
 if not make_url(os.environ["DATABASE_URL"]).database.endswith("_test"):
@@ -29,6 +31,7 @@ def _migrated_database():
     command.upgrade(cfg, "head")
     yield
     from shopping_assistant.db.session import get_engine
+
     get_engine().dispose()
 
 
@@ -36,4 +39,5 @@ def _migrated_database():
 def _fresh_data():
     """Before every test: truncate and reload the seed, so tests can't affect each other."""
     from shopping_assistant.db.seed import seed
+
     seed()
