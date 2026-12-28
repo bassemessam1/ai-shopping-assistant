@@ -1,6 +1,8 @@
 services:
   db:
     image: pgvector/pgvector:pg16
+    security_opt:
+      - apparmor=unconfined
     environment: { POSTGRES_USER: shop, POSTGRES_PASSWORD: shop, POSTGRES_DB: shop }
     ports: ["5432:5432"]
     volumes:
@@ -10,5 +12,28 @@ services:
       test: ["CMD-SHELL", "pg_isready -U shop"]
       interval: 5s
       retries: 10
+  api:
+    build: .
+    profiles: ["app"]
+    depends_on:
+      db: { condition: service_healthy }
+    env_file: .env
+    security_opt:
+      - apparmor=unconfined    
+    environment:
+      DATABASE_URL: postgresql+psycopg://shop:shop@db:5432/shop   # "db" is the container name, not localhost
+    ports: ["8080:8080"]
+
+  ui:
+    build: .
+    profiles: ["app"]
+    depends_on: [api]
+    command: ["streamlit", "run", "src/shopping_assistant/ui/streamlit_app.py",
+              "--server.port=8080", "--server.address=0.0.0.0", "--server.headless=true"]
+    security_opt:
+      - apparmor=unconfined
+    environment:
+      API_URL: http://api:8080
+    ports: ["8501:8080"]
 volumes:
   pgdata: {}
